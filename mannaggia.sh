@@ -18,7 +18,6 @@
 # --spm <n> : numero di santi per minuto
 # --wall : invia l'output a tutte le console : attenzione , se non siete root o sudoers disattivare il flag -n
 # --nds <n> : numero di santi da invocare (di default continua all'infinito)
-# --nds <n> : numero di santi da invocare (di default continua all'infinito)
 # --shutdown : se nds > 0 e si e` root al termine delle invocazioni spegne
 # --off  : se si e` root invoca un solo santo e spegne (equivale a --nds 1 --shutdown)
 audioflag=false
