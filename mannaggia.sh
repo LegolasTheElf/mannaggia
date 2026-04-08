@@ -38,19 +38,21 @@ DEFPLAYER="mplayer -cache 1024 -"
 PLAYER="${PLAYER:-$DEFPLAYER}"
 LC_CTYPE=C
 
-say() {
-	local IFS=+
-	mplayer -ao alsa -really-quiet -noconsolecontrols "http://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&q=$*&tl=it"
-}
-
 if [ $(uname) = "Darwin" ]
 	then
 	shufCmd=gshuf
+	audiodev=coreaudio
 	urand=$(LC_ALL=C tr -dc 'A-Z' < /dev/urandom | head -c 1)
 	else
 	shufCmd=shuf
+	audiodev=alsa
 	urand=$(</dev/urandom tr -dc A-Z|head -c1)
 fi
+
+say() {
+	local IFS=+
+	mplayer -ao $audiodev -really-quiet -noconsolecontrols "http://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&q=$*&tl=it"
+}
 
 # lettura parametri da riga comando
 for parm in "$@"
