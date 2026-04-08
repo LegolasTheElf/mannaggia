@@ -46,8 +46,10 @@ say() {
 if [ $(uname) = "Darwin" ]
 	then
 	shufCmd=gshuf
+	urand=$(LC_ALL=C tr -dc 'A-Z' < /dev/urandom | head -c 1)
 	else
 	shufCmd=shuf
+	urand=$(</dev/urandom tr -dc A-Z|head -c1)
 fi
 
 # lettura parametri da riga comando
@@ -138,7 +140,7 @@ while [ "$nds" != 0 ]
 	then
 		MANNAGGIA="Mannaggia $(curl -Ls "www.santiebeati.it/$(date +%m/%d)/"|grep -a tit|cut -d'>' -f 3-9|sed 's/<\/FONT> <FONT SIZE="-1"><b>/ /;s/<\/A>//g;s/<\/b>.*$//g;/^[[:space:]]*$/d'|$shufCmd -n1 |iconv -f ISO-8859-1)"
 	else
-	MANNAGGIA="Mannaggia $(curl -Ls "www.santiebeati.it/$(</dev/urandom tr -dc A-Z|head -c1)/"|grep -a tit|cut -d'>' -f 3-9|sed 's/<\/FONT> <FONT SIZE="-1"><b>/ /;s/<\/A>//g;s/<\/b>.*$//g;/^[[:space:]]*$/d'|$shufCmd -n1 |iconv -f ISO-8859-1)"
+	MANNAGGIA="Mannaggia $(curl -Ls "www.santiebeati.it/${urand}/"|grep -a tit|cut -d'>' -f 3-9|sed 's/<\/FONT> <FONT SIZE="-1"><b>/ /;s/<\/A>//g;s/<\/b>.*$//g;/^[[:space:]]*$/d'|$shufCmd -n1 |iconv -f ISO-8859-1)"
 	fi
 	
 	if [ "$wallflag" = true ]
